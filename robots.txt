@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://szy130github.github.io/video-stream-tester/sitemap.xml

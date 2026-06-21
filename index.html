@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Stream Player Online - HLS, MP4, WebM and FLV Playback Tester</title>
+    <meta
+      name="description"
+      content="A practical online video stream player and browser diagnostics page for HLS/m3u8, MP4, WebM, HTTP-FLV, WS-FLV, RTSP, RTMP, SRT and codec support checks."
+    />
+    <meta
+      name="keywords"
+      content="video stream player online, online video player, HLS player online, m3u8 player online, FLV player online, RTSP player online, RTMP player online, video stream tester"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://szy130github.github.io/video-stream-tester/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Video Stream Player Online" />
+    <meta
+      property="og:description"
+      content="Play and diagnose browser video stream URLs including HLS/m3u8, MP4, WebM, HTTP-FLV and RTSP/RTMP conversion limits."
+    />
+    <meta property="og:image" content="https://szy130github.github.io/video-stream-tester/assets/screenshot-desktop.png" />
+    <meta property="og:url" content="https://szy130github.github.io/video-stream-tester/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23087f7a'/%3E%3Cpath d='M14 32h9l5-14 8 28 5-14h9' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.16/dist/hls.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/dist/mpegts.min.js"></script>
+    <script defer src="app.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Video Stream Player Online",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://szy130github.github.io/video-stream-tester/",
+        "description": "A browser-based video stream player and diagnostics page for HLS/m3u8, MP4, WebM, HTTP-FLV, WS-FLV, RTSP, RTMP, SRT and codec support checks.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "HLS and m3u8 playback testing",
+          "MP4 and WebM direct browser playback",
+          "HTTP-FLV and WS-FLV MSE playback checks",
+          "RTSP, RTMP and SRT browser limitation diagnostics",
+          "Browser codec and capability report",
+          "Shareable stream test URLs"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can a browser directly play RTSP or RTMP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Modern browsers do not expose native RTSP or RTMP playback stacks. A server normally converts RTSP or RTMP to HLS, WebRTC, HTTP-FLV or WS-FLV before browser playback."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does an m3u8 URL work in one browser but fail in another?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Safari can often play HLS natively, while Chrome, Edge and Firefox usually rely on Media Source Extensions and hls.js. CORS, MIME type, mixed content and codec support can also differ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this page upload my stream URL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No server-side upload is required by this static page. Playback and diagnostics run in your browser. If you use a public stream URL, the browser still requests that media from the origin server."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Video Stream Player Online home">
+        <span class="brand-mark" aria-hidden="true">VS</span>
+        <span>Video Stream Player Online</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#tester">Tester</a>
+        <a href="#features">Features</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Browser playback and stream diagnostics</p>
+          <h1>Video Stream Player Online for HLS, MP4, WebM and FLV streams</h1>
+          <p class="hero-lede">
+            Paste a video stream URL, check whether the browser can play it, and get practical guidance for
+            HLS/m3u8, MP4, WebM, HTTP-FLV, WS-FLV, RTSP, RTMP, SRT and codec compatibility.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#tester">Open the tester</a>
+            <a class="button secondary" href="#features">Read features</a>
+          </div>
+          <dl class="hero-metrics" aria-label="Supported stream groups">
+            <div>
+              <dt>Playable paths</dt>
+              <dd>HLS, MP4, WebM, FLV</dd>
+            </div>
+            <div>
+              <dt>Diagnosis paths</dt>
+              <dd>RTSP, RTMP, SRT</dd>
+            </div>
+            <div>
+              <dt>Runs on</dt>
+              <dd>Static GitHub Pages</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-panel" aria-label="Live tester preview">
+          <div class="mini-toolbar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="mini-screen">
+            <div class="play-triangle"></div>
+            <p>Paste a stream URL and test playback in your browser.</p>
+          </div>
+          <div class="mini-grid">
+            <span>Protocol</span>
+            <strong id="hero-protocol">HLS / m3u8</strong>
+            <span>Strategy</span>
+            <strong>hls.js or native HLS</strong>
+            <span>Report</span>
+            <strong>Capability and playback hints</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="tester" class="tool-section" aria-labelledby="tester-title">
+        <div class="section-heading">
+          <p class="eyebrow">Online tool</p>
+          <h2 id="tester-title">Stream URL tester</h2>
+          <p>
+            The player runs in the browser. It can attempt playback for browser-compatible streams and explains
+            why origin protocols such as RTSP, RTMP and SRT usually need conversion.
+          </p>
+        </div>
+
+        <div class="tester-layout">
+          <div class="player-column">
+            <form id="stream-form" class="stream-form">
+              <label for="stream-url">Stream URL</label>
+              <div class="input-row">
+                <input
+                  id="stream-url"
+                  name="url"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="off"
+                  placeholder="https://example.com/live/stream.m3u8"
+                />
+                <button class="button primary" type="submit">Test and play</button>
+              </div>
+              <div class="sample-row" aria-label="Sample streams">
+                <button type="button" data-sample="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8">
+                  HLS sample
+                </button>
+                <button type="button" data-sample="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+                  MP4 sample
+                </button>
+                <button type="button" data-sample="rtsp://192.168.1.64:554/stream1">
+                  RTSP diagnosis
+                </button>
+                <button type="button" data-sample="rtmp://example.com/live/channel">
+                  RTMP diagnosis
+                </button>
+              </div>
+            </form>
+
+            <div class="video-frame">
+              <video id="video" controls muted playsinline></video>
+              <div id="video-placeholder" class="video-placeholder">
+                <span class="play-triangle"></span>
+                <p>Waiting for a stream URL</p>
+              </div>
+              <p id="player-status" class="player-status">Ready for testing</p>
+            </div>
+
+            <div class="share-panel">
+              <label for="share-url">Shareable test URL</label>
+              <div class="input-row">
+                <input id="share-url" type="text" readonly />
+                <button id="copy-share" class="button secondary" type="button">Copy</button>
+              </div>
+              <p>
+                Stream URLs in query strings can expose tokens. Use this only for public or temporary test URLs.
+              </p>
+            </div>
+          </div>
+
+          <aside class="diagnostics-column" aria-label="Diagnostics">
+            <div class="diagnostic-card">
+              <h3>Protocol result</h3>
+              <dl class="report-list">
+                <div><dt>Protocol</dt><dd id="protocol-result">Unknown</dd></div>
+                <div><dt>Playback strategy</dt><dd id="strategy-result">Diagnosis only</dd></div>
+                <div><dt>Browser path</dt><dd id="browser-path">Not tested</dd></div>
+                <div><dt>Risk</dt><dd id="risk-result">Paste a URL first</dd></div>
+              </dl>
+            </div>
+
+            <div class="diagnostic-card">
+              <h3>Browser capabilities</h3>
+              <div id="capability-grid" class="capability-grid"></div>
+            </div>
+
+            <div class="diagnostic-card">
+              <h3>Actionable notes</h3>
+              <ul id="notes-list" class="notes-list">
+                <li>Enter a stream URL to generate playback and compatibility notes.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="features" class="content-band" aria-labelledby="features-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Feature overview</p>
+          <h2 id="features-title">What this online video player helps you check</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>HLS and m3u8 playback</h3>
+            <p>
+              Test HLS playlists through native Safari playback or hls.js in MSE-capable browsers. The page
+              highlights common m3u8 issues such as CORS, MIME type, segment access and codec mismatch.
+            </p>
+          </article>
+          <article>
+            <h3>MP4 and WebM direct playback</h3>
+            <p>
+              Quickly validate whether a browser can open a plain media file URL through the native video
+              element. This is useful for CDN checks, upload QA and simple public video links.
+            </p>
+          </article>
+          <article>
+            <h3>HTTP-FLV and WS-FLV checks</h3>
+            <p>
+              For low-latency engineering previews, the page can attempt FLV playback with an MSE player when
+              browser support and the stream origin allow it.
+            </p>
+          </article>
+          <article>
+            <h3>RTSP, RTMP and SRT boundaries</h3>
+            <p>
+              These protocols are diagnosed honestly. The page explains when a stream needs a server-side
+              gateway to HLS, WebRTC, HTTP-FLV or WS-FLV instead of promising direct browser playback.
+            </p>
+          </article>
+          <article>
+            <h3>Codec capability report</h3>
+            <p>
+              See browser signals for MSE, WebCodecs, WebRTC, native HLS, H.264, HEVC/H.265, AAC and WebM
+              support before deciding where to debug next.
+            </p>
+          </article>
+          <article>
+            <h3>Shareable test links</h3>
+            <p>
+              Generate a URL that opens the page with the same stream address prefilled, which is useful when
+              handing a playback issue to another engineer or vendor.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="use-cases" class="split-section" aria-labelledby="use-cases-title">
+        <div>
+          <p class="eyebrow">Use cases</p>
+          <h2 id="use-cases-title">Practical scenarios</h2>
+          <p>
+            This page is built for day-to-day video debugging rather than a polished demo that hides the hard
+            parts of browser playback.
+          </p>
+        </div>
+        <div class="scenario-list">
+          <article>
+            <h3>Live stream CDN validation</h3>
+            <p>Open a new HLS or MP4 URL after packaging, cache purge, token signing or origin migration.</p>
+          </article>
+          <article>
+            <h3>Camera and NVR web preview</h3>
+            <p>Check whether a camera feed has already been converted to a browser-friendly format.</p>
+          </article>
+          <article>
+            <h3>CORS and MIME troubleshooting</h3>
+            <p>Separate stream format problems from browser security and HTTP response configuration issues.</p>
+          </article>
+          <article>
+            <h3>Embed and vendor handoff</h3>
+            <p>Share a reproducible playback URL when reporting a stream problem to a platform or device vendor.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots" class="content-band" aria-labelledby="screenshots-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Screenshots</p>
+          <h2 id="screenshots-title">What the page looks like in use</h2>
+        </div>
+        <div class="screenshot-grid">
+          <figure>
+            <img src="assets/screenshot-desktop.png" alt="Desktop screenshot of the video stream player online page" />
+            <figcaption>Desktop workspace with the player, stream URL field and diagnostics.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshot-diagnostics.png" alt="Screenshot of protocol diagnostics and browser capability cards" />
+            <figcaption>Protocol diagnosis, browser capability checks and actionable playback notes.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="faq" class="split-section" aria-labelledby="faq-title">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Can browsers directly play RTSP or RTMP?</summary>
+            <p>
+              No. Modern browsers do not provide native RTSP or RTMP playback stacks. A server-side gateway
+              normally converts them to HLS, WebRTC, HTTP-FLV or WS-FLV.
+            </p>
+          </details>
+          <details>
+            <summary>Why does my m3u8 play in Safari but not Chrome?</summary>
+            <p>
+              Safari can often play HLS natively. Chrome, Edge and Firefox usually need hls.js and Media Source
+              Extensions, so CORS, MIME type, codec strings and segment access become visible failure points.
+            </p>
+          </details>
+          <details>
+            <summary>Is HEVC/H.265 supported everywhere?</summary>
+            <p>
+              No. HEVC depends on browser, operating system, hardware decoding and licensing. Public web
+              delivery should keep an H.264 fallback unless the target device matrix is controlled.
+            </p>
+          </details>
+          <details>
+            <summary>Does this page store my stream URL?</summary>
+            <p>
+              This static GitHub Pages build does not store URLs on a backend. URLs can appear in browser
+              history, query strings, network requests and any link you choose to share.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section id="changelog" class="content-band" aria-labelledby="changelog-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Updates</p>
+          <h2 id="changelog-title">Changelog</h2>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time datetime="2026-06-21">June 21, 2026</time>
+            <h3>GitHub Pages public release</h3>
+            <p>
+              Published the first static online content page with a browser player, protocol diagnostics,
+              screenshots, feature explanations, use cases, FAQ and structured data for indexing.
+            </p>
+          </li>
+          <li>
+            <time datetime="2026-06-18">June 18, 2026</time>
+            <h3>Stream diagnosis content expanded</h3>
+            <p>
+              Added practical guidance for HLS, FLV, RTSP, RTMP, SRT, HEVC/H.265 and browser capability checks.
+            </p>
+          </li>
+          <li>
+            <time datetime="2026-06-16">June 16, 2026</time>
+            <h3>Initial tester concept</h3>
+            <p>
+              Defined the core workflow: paste a stream URL, classify the protocol, attempt playback when
+              realistic and explain the next debugging step when direct playback is not available.
+            </p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">VS</span>
+          <span>Video Stream Player Online</span>
+        </a>
+        <p>
+          A practical browser page for video stream playback checks, protocol boundaries and codec diagnostics.
+        </p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="#tester">Tester</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </footer>
+  </body>
+</html>
